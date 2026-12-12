@@ -23,7 +23,7 @@ question -> chunks (fixed / sentence-window) -> retrieve (BM25 | dense | hybrid 
 
 ```bash
 pip install -r requirements.txt
-python rag.py           # three example questions
+python rag.py           # three example questions (offline)
 python evaluate.py      # writes results/retrieval.md, retrieval.csv, failures.md
 python -m unittest -v   # 8 tests
 ```
@@ -36,6 +36,16 @@ python evaluate_llm.py   # grounded-citation rate and refusals with the real mod
 ```
 
 `llm_generator.py` requests JSON output, and `rag.answer()` still rejects any citation that doesn't point to a retrieved chunk.
+
+### Use a real LLM for the answer step
+
+`llm_providers.py` adds Google Gemini and any OpenAI-compatible endpoint (standard library only, with timeouts and retries on 429/5xx). Retrieval stays the same; only the generator changes, and the same citation validation applies.
+
+```bash
+export GEMINI_API_KEY=...        # or OPENAI_API_KEY (+ OPENAI_BASE_URL for Azure, vLLM, Ollama)
+python rag.py --llm gemini "Can I fly business class to Europe?"
+python evaluate.py --llm gemini  # re-scores grounding and refusals with the real model
+```
 
 ## Results (44 questions over 18 handbook sections, `results/retrieval.md`)
 

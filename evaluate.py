@@ -34,7 +34,12 @@ def evaluate(p: Pipeline, qs: list[dict], k: int = 10) -> tuple[dict, list]:
              "mrr@10": round(rr / n, 3), "ms/query": round(sum(lat) / n, 2)}, misses)
 
 
-def main():
+def main(llm_name: str = "extractive"):
+    from rag import extractive_llm
+    llm = extractive_llm
+    if llm_name != "extractive":
+        from llm_providers import from_env
+        llm = from_env(llm_name)
     docs = json.load(open("data/handbook.json"))
     qs = json.load(open("data/questions.json"))
     os.makedirs("results", exist_ok=True)
@@ -65,11 +70,11 @@ def main():
     # Answer-level check with the best configuration and the offline extractive generator
     p = Pipeline(docs, best.chunking, best.retrieval, bool(best.rerank))
     unans = json.load(open("data/unanswerable.json"))
-    grounded = sum(any(s.startswith(item["doc"] + "#") for s in p.ask(item["q"])["sources"]) for item in qs)
-    refused = sum(not p.ask(q)["answerable"] for q in unans)
-    false_refusals = sum(not p.ask(item["q"])["answerable"] for item in qs)
+    grounded = sum(any(s.startswith(item["doc"] + "#") for s in p.ask(item["q"], llm=llm)["sources"]) for item in qs)
+    refused = sum(not p.ask(q, llm=llm)["answerable"] for q in unans)
+    false_refusals = sum(not p.ask(item["q"], llm=llm)["answerable"] for item in qs)
     with open("results/retrieval.md", "a") as f:
-        f.write(f"\n## Answer step (best configuration, offline extractive generator)\n\n"
+        f.write(f"\n## Answer step (best configuration, generator: {llm_name})\n\n"
                 f"- Answers citing the gold section: {grounded}/{len(qs)}\n"
                 f"- Unanswerable questions correctly declined: {refused}/{len(unans)}\n"
                 f"- Answerable questions wrongly declined: {false_refusals}/{len(qs)}\n")
@@ -79,4 +84,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--llm", choices=["extractive", "gemini", "openai"], default="extractive")
+    main(ap.parse_args().llm)

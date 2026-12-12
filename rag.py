@@ -230,12 +230,23 @@ class Pipeline:
         cands = self.retriever.search(q, 20 if self.reranker else k)
         return self.reranker.rerank(q, cands, k) if self.reranker else cands[:k]
 
-    def ask(self, q: str, k: int = 3) -> dict:
-        return answer(q, [c for c, _ in self.retrieve(q, k)])
+    def ask(self, q: str, k: int = 3, llm: Callable[[str], str] = extractive_llm) -> dict:
+        return answer(q, [c for c, _ in self.retrieve(q, k)], llm)
 
 
 if __name__ == "__main__":
-    docs = json.load(open("data/handbook.json"))
-    p = Pipeline(docs)
-    for q in ["How many PTO days do I get per month?", "What is the 401k match?", "Who is the CEO?"]:
-        print(q, "->", json.dumps(p.ask(q)))
+    import argparse
+
+    ap = argparse.ArgumentParser(description="Ask the handbook")
+    ap.add_argument("questions", nargs="*", default=["How many PTO days do I get per month?",
+                                                     "What is the 401k match?", "Who is the CEO?"])
+    ap.add_argument("--llm", choices=["extractive", "gemini", "openai"], default="extractive",
+                    help="generator: offline extractive stand-in, or a real model (needs an API key)")
+    args = ap.parse_args()
+    llm = extractive_llm
+    if args.llm != "extractive":
+        from llm_providers import from_env
+        llm = from_env(args.llm)
+    p = Pipeline(json.load(open("data/handbook.json")))
+    for q in args.questions:
+        print(q, "->", json.dumps(p.ask(q, llm=llm)))

@@ -1,0 +1,74 @@
+[
+ {
+  "id": "pto",
+  "text": "Paid Time Off. Full-time employees accrue 1.5 days of paid time off (PTO) per month, up to 18 days per year. Part-time employees accrue PTO in proportion to their scheduled hours. Unused PTO up to 5 days carries over into the next calendar year; any balance above 5 days is forfeited on January 1. PTO requests of more than 3 consecutive days must be submitted at least two weeks in advance through the HR portal. Managers must approve or decline a request within 3 business days."
+ },
+ {
+  "id": "sick",
+  "text": "Sick Leave. Employees receive 8 days of sick leave per year, separate from PTO. Sick leave can be used for the employee's own illness, medical appointments, or to care for an immediate family member. A doctor's note is required for absences longer than 3 consecutive working days. Sick leave does not carry over and is not paid out when employment ends."
+ },
+ {
+  "id": "parental",
+  "text": "Parental Leave. Birth parents receive 16 weeks of fully paid parental leave, and non-birth parents receive 8 weeks. Parental leave must start within 12 months of the birth, adoption or foster placement. Employees must have completed 90 days of employment to be eligible. Leave may be taken in up to two separate blocks with manager approval."
+ },
+ {
+  "id": "remote",
+  "text": "Remote Work. Employees may work remotely up to 3 days per week with manager approval. Fully remote arrangements require approval from both the manager and the department head and are reviewed every 6 months. Remote employees must be reachable during core hours of 10 a.m. to 3 p.m. in their local time zone. Working from outside the country for more than 14 days requires approval from HR and Legal because of tax and immigration rules."
+ },
+ {
+  "id": "expenses",
+  "text": "Expense Reimbursement. Business expenses must be submitted in the expense tool within 30 days of purchase with an itemized receipt. Expenses over $75 require a receipt image; expenses under $75 can be submitted with a description. Meals while traveling are reimbursed up to $60 per day. Alcohol is not reimbursable. Reimbursements are paid with the next payroll after approval."
+ },
+ {
+  "id": "travel",
+  "text": "Business Travel. Flights must be booked through the company travel portal at least 14 days before departure when possible. Economy class is required for flights under 6 hours; premium economy is allowed for flights of 6 hours or longer. Hotel stays are reimbursed up to $250 per night in major cities and $180 per night elsewhere. Rental cars require a mid-size class or smaller unless traveling with three or more employees."
+ },
+ {
+  "id": "equipment",
+  "text": "Equipment. New employees receive a laptop, monitor, keyboard and headset on their first day. Remote employees receive a one-time $500 home office stipend for a chair or desk. Laptops are replaced every 3 years. Lost or stolen equipment must be reported to IT within 24 hours. Personal devices may access email only after installing the company's device management app."
+ },
+ {
+  "id": "security",
+  "text": "Information Security. Passwords must be at least 14 characters and are changed only when a compromise is suspected. Multi-factor authentication is required for all company systems. Customer data may not be stored on personal devices or uploaded to unapproved AI tools. Suspected phishing emails should be reported using the Report Phish button. Security awareness training must be completed within 30 days of joining and every year after."
+ },
+ {
+  "id": "ai_use",
+  "text": "Use of Generative AI Tools. Employees may use approved AI assistants for drafting, summarizing and coding help. Confidential information, customer data and source code may only be entered into tools listed as approved by IT. All AI-generated content must be reviewed by a person before it is shared externally. Employees remain responsible for the accuracy of any work produced with AI assistance."
+ },
+ {
+  "id": "benefits",
+  "text": "Health Benefits. Employees are eligible for medical, dental and vision coverage on the first day of the month after their start date. The company pays 90% of the employee premium and 70% of dependent premiums. Open enrollment runs from November 1 to November 15 each year. Qualifying life events such as marriage or birth allow plan changes within 30 days of the event."
+ },
+ {
+  "id": "retirement",
+  "text": "Retirement Plan. Employees can join the 401(k) plan immediately. The company matches 100% of contributions up to 4% of salary, plus 50% of the next 2%. Company matching contributions vest over 3 years, at one third per year. Employees can change their contribution percentage at any time through the benefits portal."
+ },
+ {
+  "id": "learning",
+  "text": "Learning and Development. Each employee has an annual learning budget of $1,500 for courses, books, certifications and conferences. Tuition assistance of up to $5,250 per year is available for degree programs related to the employee's role. Employees who leave within 12 months of receiving tuition assistance must repay it. Requests are submitted through the learning portal and approved by the manager."
+ },
+ {
+  "id": "performance",
+  "text": "Performance Reviews. Performance reviews happen twice a year, in June and December. Each review includes a self-assessment, manager assessment and goal setting for the next half. Ratings use a five-point scale. Salary increases are decided once a year after the December review and take effect on February 1."
+ },
+ {
+  "id": "holidays",
+  "text": "Company Holidays. The company observes 11 paid holidays each year, including New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving and the day after, and Christmas Day. Employees also receive 2 floating holidays to use for cultural or religious observances of their choice. Floating holidays do not carry over."
+ },
+ {
+  "id": "conduct",
+  "text": "Code of Conduct. Employees must treat colleagues, customers and partners with respect. Harassment and discrimination of any kind are prohibited. Conflicts of interest, such as outside work for a competitor, must be disclosed to the manager and Legal. Gifts from vendors worth more than $100 must be declined or reported. Concerns can be raised anonymously through the ethics hotline."
+ },
+ {
+  "id": "onboarding",
+  "text": "Onboarding. New employees complete onboarding in their first two weeks. The first day covers equipment setup, benefits enrollment and security training. Each new employee is assigned an onboarding buddy for the first 90 days. Managers hold check-ins at 30, 60 and 90 days. The probationary period lasts 90 days."
+ },
+ {
+  "id": "offboarding",
+  "text": "Leaving the Company. Employees are asked to give at least two weeks of notice. All equipment must be returned within 5 business days of the last day. Accrued, unused PTO is paid out in the final paycheck where required by law. Health coverage ends on the last day of the month in which employment ends, and COBRA information is mailed within 14 days."
+ },
+ {
+  "id": "overtime",
+  "text": "Working Hours and Overtime. Standard working hours are 40 hours per week. Non-exempt employees are paid 1.5 times their regular rate for hours above 40 in a week. Overtime must be approved by a manager in advance. Employees should take a 30-minute meal break for shifts longer than 6 hours."
+ }
+]

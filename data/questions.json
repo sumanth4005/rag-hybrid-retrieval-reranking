@@ -1,0 +1,178 @@
+[
+ {
+  "q": "How many PTO days do I get per month?",
+  "doc": "pto"
+ },
+ {
+  "q": "What happens to unused vacation at the end of the year?",
+  "doc": "pto"
+ },
+ {
+  "q": "How far ahead do I need to request a week off?",
+  "doc": "pto"
+ },
+ {
+  "q": "Do I need a doctor's note if I'm out sick?",
+  "doc": "sick"
+ },
+ {
+  "q": "Can I use sick days to look after my child?",
+  "doc": "sick"
+ },
+ {
+  "q": "Is sick leave paid out when I quit?",
+  "doc": "sick"
+ },
+ {
+  "q": "How long is maternity leave?",
+  "doc": "parental"
+ },
+ {
+  "q": "How much leave does a non-birth parent get?",
+  "doc": "parental"
+ },
+ {
+  "q": "When am I eligible for parental leave as a new hire?",
+  "doc": "parental"
+ },
+ {
+  "q": "How many days a week can I work from home?",
+  "doc": "remote"
+ },
+ {
+  "q": "Can I work from another country for a month?",
+  "doc": "remote"
+ },
+ {
+  "q": "What are core hours for remote staff?",
+  "doc": "remote"
+ },
+ {
+  "q": "How long do I have to submit a receipt?",
+  "doc": "expenses"
+ },
+ {
+  "q": "What is the daily meal allowance on a trip?",
+  "doc": "expenses"
+ },
+ {
+  "q": "Can I expense drinks at dinner?",
+  "doc": "expenses"
+ },
+ {
+  "q": "Can I fly business class to Europe?",
+  "doc": "travel"
+ },
+ {
+  "q": "What's the hotel limit in New York?",
+  "doc": "travel"
+ },
+ {
+  "q": "How early should I book flights?",
+  "doc": "travel"
+ },
+ {
+  "q": "Do remote workers get money for a desk?",
+  "doc": "equipment"
+ },
+ {
+  "q": "I lost my laptop, what do I do?",
+  "doc": "equipment"
+ },
+ {
+  "q": "How often are laptops replaced?",
+  "doc": "equipment"
+ },
+ {
+  "q": "How long must my password be?",
+  "doc": "security"
+ },
+ {
+  "q": "Can I paste customer data into ChatGPT?",
+  "doc": "ai_use"
+ },
+ {
+  "q": "Do I need to review AI generated text before sending it to a client?",
+  "doc": "ai_use"
+ },
+ {
+  "q": "How do I report a phishing email?",
+  "doc": "security"
+ },
+ {
+  "q": "When does health insurance start?",
+  "doc": "benefits"
+ },
+ {
+  "q": "When is open enrollment?",
+  "doc": "benefits"
+ },
+ {
+  "q": "How much of the premium does the company cover?",
+  "doc": "benefits"
+ },
+ {
+  "q": "What is the 401k match?",
+  "doc": "retirement"
+ },
+ {
+  "q": "How long until my 401k match vests?",
+  "doc": "retirement"
+ },
+ {
+  "q": "How much can I spend on training each year?",
+  "doc": "learning"
+ },
+ {
+  "q": "Will the company pay for my master's degree?",
+  "doc": "learning"
+ },
+ {
+  "q": "When are performance reviews?",
+  "doc": "performance"
+ },
+ {
+  "q": "When do raises take effect?",
+  "doc": "performance"
+ },
+ {
+  "q": "How many paid holidays are there?",
+  "doc": "holidays"
+ },
+ {
+  "q": "What are floating holidays?",
+  "doc": "holidays"
+ },
+ {
+  "q": "Can I accept a $200 gift from a supplier?",
+  "doc": "conduct"
+ },
+ {
+  "q": "How do I report a concern anonymously?",
+  "doc": "conduct"
+ },
+ {
+  "q": "Who is my onboarding buddy and for how long?",
+  "doc": "onboarding"
+ },
+ {
+  "q": "How long is the probation period?",
+  "doc": "onboarding"
+ },
+ {
+  "q": "How much notice should I give when resigning?",
+  "doc": "offboarding"
+ },
+ {
+  "q": "Will I get paid for unused PTO when I leave?",
+  "doc": "offboarding"
+ },
+ {
+  "q": "What is the overtime rate?",
+  "doc": "overtime"
+ },
+ {
+  "q": "Do I need approval to work overtime?",
+  "doc": "overtime"
+ }
+]

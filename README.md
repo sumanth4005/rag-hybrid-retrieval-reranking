@@ -65,7 +65,14 @@ python evaluate.py --llm gemini  # re-scores grounding and refusals with the rea
 - **The reranker helped BM25 and hybrid (+4-5 points recall@1) but slightly hurt dense**, so it's worth its ~6 ms per query only on top of a weaker first stage.
 - With 44 questions, one question is 2.3 points, so small differences are not significant.
 
-**Answer step (best configuration, offline extractive generator):** 35/44 answers cite the correct section, 4/6 unanswerable questions are declined, and 3/44 answerable questions are wrongly declined. The extractive stand-in is the weak link; `evaluate_llm.py` runs the same checks with a real LLM.
+**Answer step (best retrieval configuration):**
+
+| Generator | Answers citing the correct section | Unanswerable questions declined | Answerable questions wrongly declined |
+|---|---|---|---|
+| Offline extractive stand-in | 35/44 | 4/6 | 3/44 |
+| **Gemini 3.5 Flash-Lite** (real model) | **42/44** | **6/6** | 3/44 |
+
+The real model grounds far better and never invented an answer to an out-of-scope question. It is also cautious: it declined 3 answerable questions that needed a small inference (for example, the policy names economy and premium economy but never says "no business class"). Run it yourself with `python evaluate.py --llm gemini`.
 
 **Remaining retrieval misses** (`results/failures.md`): "maternity leave" ranked sick leave first, "daily meal allowance on a trip" matched overtime meal breaks, and "paste customer data into ChatGPT" matched the security policy, which is arguably also correct.
 

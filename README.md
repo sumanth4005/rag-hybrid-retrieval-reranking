@@ -25,8 +25,17 @@ question -> chunks (fixed / sentence-window) -> retrieve (BM25 | dense | hybrid 
 pip install -r requirements.txt
 python rag.py           # three example questions
 python evaluate.py      # writes results/retrieval.md, retrieval.csv, failures.md
-python -m unittest -v   # 7 tests
+python -m unittest -v   # 8 tests
 ```
+
+**Run the answer step with a real LLM** (any OpenAI-compatible API, including a local Ollama or vLLM server):
+
+```bash
+export LLM_API_KEY=...  LLM_MODEL=gpt-4o-mini   # or LLM_BASE_URL=http://localhost:11434/v1
+python evaluate_llm.py   # grounded-citation rate and refusals with the real model
+```
+
+`llm_generator.py` requests JSON output, and `rag.answer()` still rejects any citation that doesn't point to a retrieved chunk.
 
 ## Results (44 questions over 18 handbook sections, `results/retrieval.md`)
 
@@ -46,7 +55,7 @@ python -m unittest -v   # 7 tests
 - **The reranker helped BM25 and hybrid (+4-5 points recall@1) but slightly hurt dense**, so it's worth its ~6 ms per query only on top of a weaker first stage.
 - With 44 questions, one question is 2.3 points, so small differences are not significant.
 
-**Answer step (best configuration, offline extractive generator):** 35/44 answers cite the correct section, 4/6 unanswerable questions are declined, and 3/44 answerable questions are wrongly declined. The extractive stand-in is the weak link; the next step is to plug in a real LLM and measure it with the same checks.
+**Answer step (best configuration, offline extractive generator):** 35/44 answers cite the correct section, 4/6 unanswerable questions are declined, and 3/44 answerable questions are wrongly declined. The extractive stand-in is the weak link; `evaluate_llm.py` runs the same checks with a real LLM.
 
 **Remaining retrieval misses** (`results/failures.md`): "maternity leave" ranked sick leave first, "daily meal allowance on a trip" matched overtime meal breaks, and "paste customer data into ChatGPT" matched the security policy, which is arguably also correct.
 

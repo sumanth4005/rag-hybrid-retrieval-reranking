@@ -47,5 +47,19 @@ class TestAnswer(unittest.TestCase):
         self.assertFalse(Pipeline(DOCS).ask("Who is the CEO?")["answerable"])
 
 
+class TestLLMGenerator(unittest.TestCase):
+    def test_real_llm_adapter_with_mock_api(self):
+        from llm_generator import OpenAICompatibleLLM
+        sent = []
+
+        def transport(url, payload, headers):
+            sent.append(payload)
+            return {"choices": [{"message": {"content": '{"answer": "18 days", "citations": [1], "answerable": true}'}}]}
+
+        out = answer("How much PTO?", chunk_sentences(DOCS[:1]), llm=OpenAICompatibleLLM(api_key="x", transport=transport))
+        self.assertTrue(out["answerable"])
+        self.assertEqual(sent[0]["response_format"], {"type": "json_object"})
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -70,9 +70,14 @@ def main(llm_name: str = "extractive"):
     # Answer-level check with the best configuration and the offline extractive generator
     p = Pipeline(docs, best.chunking, best.retrieval, bool(best.rerank))
     unans = json.load(open("data/unanswerable.json"))
-    grounded = sum(any(s.startswith(item["doc"] + "#") for s in p.ask(item["q"], llm=llm)["sources"]) for item in qs)
+    answers = []
+    for i, item in enumerate(qs, 1):  # one model call per question
+        answers.append(p.ask(item["q"], llm=llm))
+        if llm_name != "extractive":
+            print(f"  answered {i}/{len(qs)}")
+    grounded = sum(any(s.startswith(item["doc"] + "#") for s in a["sources"]) for item, a in zip(qs, answers))
+    false_refusals = sum(not a["answerable"] for a in answers)
     refused = sum(not p.ask(q, llm=llm)["answerable"] for q in unans)
-    false_refusals = sum(not p.ask(item["q"], llm=llm)["answerable"] for item in qs)
     with open("results/retrieval.md", "a") as f:
         f.write(f"\n## Answer step (best configuration, generator: {llm_name})\n\n"
                 f"- Answers citing the gold section: {grounded}/{len(qs)}\n"
